@@ -42,3 +42,7 @@ Esperado pelo front-end: O usuário cadastra uma receita com o seu nome, então 
 `recipeService.ts`
 
 - Alterar todas as informações passadas no body e não só o nome
+
+`recipesRepository.ts`
+
+- Não permitir criar uma receita se determinado id já existe no banco
