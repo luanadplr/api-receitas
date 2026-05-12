@@ -1,6 +1,6 @@
 import { Recipe } from "../models/recipeModel";
 
-const recipes: Recipe[] = [
+export const recipes: Recipe[] = [
   {
     id: 1,
     nome: "Bolo de Chocolate",
