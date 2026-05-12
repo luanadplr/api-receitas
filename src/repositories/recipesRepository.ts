@@ -8,7 +8,7 @@ export const recipes: Recipe[] = [
     ingredientes: ["Farinha de Trigo", "Chocolate em pó", "..."],
     preparo: ["Misture", "Bata", "Asse", "..."],
     categoria: "Sobremesa",
-    palavrasChave: ["bolo", "chocolate", "sobremesa"],
+    palavrasChave: ["bolo", "chocolate", "sobremesa", "doce"],
   },
   {
     id: 2,

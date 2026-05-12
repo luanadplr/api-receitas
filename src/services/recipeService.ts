@@ -1,5 +1,8 @@
 import { HTTP } from "../models/httpModel";
-import { findRecipeById } from "../repositories/recipeRepository";
+import {
+  findRecipeById,
+  findRecipeByKeyword,
+} from "../repositories/recipeRepository";
 import { badrequest, ok } from "../utils/http-helper";
 
 export const getOneRecipeById = async (id: number): Promise<HTTP> => {
@@ -7,4 +10,16 @@ export const getOneRecipeById = async (id: number): Promise<HTTP> => {
   if (hasRecipe === false)
     return badrequest({ message: "Receita Não encontrada." });
   return ok(hasRecipe);
+};
+
+export const getOneRecipeByKeyword = async (
+  keyword: string | undefined | any,
+): Promise<HTTP> => {
+  if (keyword === undefined)
+    return badrequest({ message: "Receita Não encontrada." });
+
+  const hasKeyword = await findRecipeByKeyword(keyword);
+  if (hasKeyword === false)
+    return badrequest({ message: "Receita Não encontrada." });
+  return ok(hasKeyword);
 };

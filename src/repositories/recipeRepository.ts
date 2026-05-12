@@ -9,3 +9,15 @@ export const findRecipeById = (id: number) => {
 
   return recipeById;
 };
+
+export const findRecipeByKeyword = (keyword: string) => {
+  const data = recipes;
+  const recipeByKeyword = data.filter(
+    (recipe) => recipe.palavrasChave.includes(keyword) === true,
+  );
+
+  // # Verificar se existe
+  if (recipeByKeyword.length === 0) return false;
+
+  return recipeByKeyword;
+};
