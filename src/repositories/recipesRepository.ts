@@ -25,3 +25,8 @@ export const findRecipes = () => {
   const data = recipes;
   return data;
 };
+
+export const insertRecipe = (recipe: Recipe) => {
+  const data = recipes;
+  return data.push(recipe);
+};
