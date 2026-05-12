@@ -1,3 +1,4 @@
+import { Recipe } from "../models/recipeModel";
 import { recipes } from "./recipesRepository";
 
 export const findRecipeById = (id: number) => {
@@ -20,4 +21,15 @@ export const findRecipeByKeyword = (keyword: string) => {
   if (recipeByKeyword.length === 0) return false;
 
   return recipeByKeyword;
+};
+
+export const editRecipe = (id: number, body: Recipe) => {
+  const data = recipes;
+  const hasId = data.findIndex((recipe) => recipe.id === id);
+
+  if (hasId === -1) return false;
+
+  data[hasId].nome = body.nome;
+
+  return true;
 };

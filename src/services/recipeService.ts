@@ -1,5 +1,7 @@
 import { HTTP } from "../models/httpModel";
+import { Recipe } from "../models/recipeModel";
 import {
+  editRecipe,
   findRecipeById,
   findRecipeByKeyword,
 } from "../repositories/recipeRepository";
@@ -22,4 +24,24 @@ export const getOneRecipeByKeyword = async (
   if (hasKeyword === false)
     return badrequest({ message: "Receita Não encontrada." });
   return ok(hasKeyword);
+};
+
+/*
+
+💡 Insights para fazer:
+
+# Alterar todas as informações passadas no body e não só o nome
+
+*/
+
+export const editNameRecipeById = async (
+  id: number,
+  body: Recipe,
+): Promise<HTTP> => {
+  if (body === undefined) return badrequest({ message: "Ação inválida" });
+  const recipe = await editRecipe(id, body);
+  if (recipe === false)
+    return badrequest({ message: "Receita Não encontrada." });
+
+  return ok({ message: "Receita editada com sucesso!" });
 };
