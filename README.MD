@@ -31,3 +31,14 @@ Esperado pelo front-end: O usuário cadastra uma receita com o seu nome, então 
 - **POST** /receitas
 - **GET** /receita/:id
 - **PATCH** /receita/:id
+
+## 💡 Insights
+
+`recipesServices.ts`
+
+- Verifique se o body corresponde exatamente ao modelo
+- Adicionar o ID manualmente
+
+`recipeService.ts`
+
+- Alterar todas as informações passadas no body e não só o nome
