@@ -29,7 +29,7 @@ export const editRecipe = (id: number, body: Recipe) => {
 
   if (hasId === -1) return false;
 
-  data[hasId].nome = body.nome;
+  data[hasId] = { ...body, id };
 
   return true;
 };
