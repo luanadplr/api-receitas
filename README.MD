@@ -1,48 +1,100 @@
 # 🍽️ Acervo de Receitas
 
-Uma API que lista receitas enviadas por usuários.
+Uma API REST para gerenciamento de receitas desenvolvida com Node.js, Express e TypeScript seguindo os princípios de arquitetura em camadas.
 
-## 🚀 Funcionalidades
+### A API permite:
 
-- Listar todas as receitas (GET)
-- Cadastrar novas receitas (POST)
-- Buscar uma receita por palavras chaves (GET)
-- Editar uma receita pelo ID (PATCH)
+- Criar receitas
+- Listar receitas
+- Buscar receitas por palavra-chave
+- Editar receitas
+- Gerenciar dados através de requisições HTTP
 
-Esperado pelo front-end: O usuário cadastra uma receita com o seu nome, então busca a receita pelo nomeAutor e edita a receita que aparecer.
+### Ajustes e melhorias
 
-## 📄 Resposta esperada das receitas
+O projeto ainda está em desenvolvimento e as próximas atualizações serão voltadas para as seguintes tarefas:
 
-```json
-{
-  "id": 1,
-  "nome": "Bolo de Chocolate",
-  "nomeAutor": "Luana de Paula",
-  "ingredientes": ["Farinha de Trigo", "Chocolate em pó", "..."],
-  "preparo": ["Misture", "Bata", "Asse", "..."],
-  "categoria": "Sobremesa",
-  "palavrasChave": ["bolo", "chocolate", "sobremesa"]
+- [ ] Validar se o envio do body da requisição atendem com o modelo de receita esperado.
+
+## 🚀 Tecnologias
+
+- Node.js
+- Express
+- TypeScript
+- tsx
+- REST API
+- Arquitetura em Camadas
+
+## 📁 Estrutura do Projeto
+
+```bash
+src/
+├── controllers/
+├── services/
+├── repositories/
+├── routes/
+├── models/
+├── utils/
+└── server.ts
+```
+
+## 📌 Funcionalidades
+
+### Receitas
+
+| Método | Rota                      | Descrição                        |
+| ------ | ------------------------- | -------------------------------- |
+| GET    | `/receitas`               | Lista todas as receitas          |
+| GET    | `/receita/:id`            | Busca uma receita pelo id        |
+| GET    | `/receita?keywords=valor` | Busca receitas por palavra-chave |
+| POST   | `/receitas`               | Cria uma nova receita            |
+| PUT    | `/receita/:id`            | Atualiza uma receita             |
+
+## 🥗 Modelo de Receita
+
+```ts
+interface Recipe {
+  id?: number;
+  nome: string;
+  nomeAutor: string;
+  ingredientes: string[];
+  preparo: string[];
+  categoria: string;
+  palavrasChave: string[];
 }
 ```
 
-## 🚩 Endpoints
+## 📥 Exemplo de Requisição
 
-- **GET** /receitas
-- **POST** /receitas
-- **GET** /receita/:id
-- **PATCH** /receita/:id
+### Criar Receita
 
-## 💡 Insights
+#### POST `/recipes`
 
-`recipesServices.ts`
+```json
+{
+  "nome": "Lasanha de Frango",
+  "nomeAutor": "Luana",
+  "ingredientes": ["Frango", "Queijo", "Molho"],
+  "preparo": ["Cozinhe o frango", "Monte a lasanha", "Leve ao forno"],
+  "categoria": "Massas",
+  "palavrasChave": ["lasanha", "frango", "massa"]
+}
+```
 
-- Verifique se o body corresponde exatamente ao modelo
-- Adicionar o ID manualmente
+## ▶️ Executando o Projeto
 
-`recipeService.ts`
+```bash
+git clone <url-do-repositorio>
+npm install # Instalar as dependências
+npm run start:dev # Executar no modo de desenvolvimento
+```
 
-- Alterar todas as informações passadas no body e não só o nome
+## 🧠 Conceitos Praticados
 
-`recipesRepository.ts`
-
-- Não permitir criar uma receita se determinado id já existe no banco
+- Princípios REST
+- Operações CRUD
+- Arquitetura em camadas
+- Tipagem com TypeScript
+- Organização de rotas
+- Geração de ID no backend
+- Conceitos de validação de requisições
