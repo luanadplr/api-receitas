@@ -14,7 +14,6 @@ export const getAllRecipes = async (): Promise<HTTP> => {
 💡 Insights para fazer:
 
 # Verifique se o body corresponde exatamente ao modelo
-# Adicionar o ID manualmente
 
 */
 

@@ -26,14 +26,6 @@ export const getOneRecipeByKeyword = async (
   return ok(hasKeyword);
 };
 
-/*
-
-💡 Insights para fazer:
-
-# Alterar todas as informações passadas no body e não só o nome
-
-*/
-
 export const editNameRecipeById = async (
   id: number,
   body: Recipe,
