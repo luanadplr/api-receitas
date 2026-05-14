@@ -28,5 +28,5 @@ export const findRecipes = () => {
 
 export const insertRecipe = (recipe: Recipe) => {
   const data = recipes;
-  return data.push(recipe);
+  return data.push({ ...recipe, id: data.length + 1 });
 };

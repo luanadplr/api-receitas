@@ -1,5 +1,5 @@
 export interface Recipe {
-  id: number;
+  id?: number;
   nome: string;
   nomeAutor: string;
   ingredientes: string[];
